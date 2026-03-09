@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surat Rahasia</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+background:linear-gradient(to bottom,#7ec8ff,#eaf6ff);
+overflow:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+/* CLOUD */
+
+.cloud{
+position:absolute;
+background:white;
+border-radius:100px;
+opacity:0.8;
+}
+
+.cloud:before,.cloud:after{
+content:"";
+position:absolute;
+background:white;
+border-radius:50%;
+}
+
+.cloud1{
+width:200px;
+height:60px;
+top:80px;
+left:-200px;
+animation:cloudMove 50s linear infinite;
+}
+
+.cloud1:before{
+width:100px;
+height:100px;
+top:-40px;
+left:30px;
+}
+
+.cloud1:after{
+width:120px;
+height:120px;
+top:-60px;
+right:20px;
+}
+
+.cloud2{
+width:160px;
+height:50px;
+top:220px;
+left:-160px;
+animation:cloudMove 70s linear infinite;
+}
+
+.cloud2:before{
+width:80px;
+height:80px;
+top:-30px;
+left:20px;
+}
+
+.cloud2:after{
+width:90px;
+height:90px;
+top:-40px;
+right:10px;
+}
+
+@keyframes cloudMove{
+0%{transform:translateX(0)}
+100%{transform:translateX(200vw)}
+}
+
+/* CARD */
+
+.container{
+background:white;
+width:380px;
+padding:40px;
+border-radius:25px;
+box-shadow:0 20px 50px rgba(0,0,0,0.15);
+text-align:center;
+z-index:10;
+}
+
+h1{
+color:#3aa0ff;
+margin-bottom:10px;
+}
+
+.desc{
+color:#666;
+font-size:14px;
+margin-bottom:25px;
+}
+
+textarea{
+width:100%;
+height:120px;
+border-radius:12px;
+border:1px solid #ddd;
+padding:12px;
+resize:none;
+margin-bottom:15px;
+}
+
+input{
+width:100%;
+padding:12px;
+border-radius:12px;
+border:1px solid #ddd;
+margin-bottom:15px;
+}
+
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+background:#3aa0ff;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#1f8cff;
+transform:scale(1.03);
+}
+
+.result{
+margin-top:20px;
+font-size:13px;
+word-break:break-all;
+}
+
+/* LETTER PAGE */
+
+.letterPage{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(to bottom,#7ec8ff,#eaf6ff);
+}
+
+.letter{
+background:white;
+padding:40px;
+width:380px;
+border-radius:25px;
+box-shadow:0 20px 50px rgba(0,0,0,0.15);
+text-align:center;
+animation:fade 1s;
+}
+
+.message{
+font-size:18px;
+color:#444;
+margin-top:15px;
+line-height:1.6;
+}
+
+.waBtn{
+margin-top:25px;
+display:inline-block;
+background:#25D366;
+color:white;
+padding:12px 20px;
+border-radius:10px;
+text-decoration:none;
+font-weight:500;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px)
+}
+to{
+opacity:1;
+transform:translateY(0)
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="oldlove.mp3" type="audio/mpeg">
+</audio>
+
+<div class="cloud cloud1"></div>
+<div class="cloud cloud2"></div>
+
+<div class="container" id="creator">
+
+<h1>💌 Surat Rahasia</h1>
+<p class="desc">Tulis pesan untuk seseorang yang spesial</p>
+
+<textarea id="msg" placeholder="Tulis suratmu..."></textarea>
+
+<input id="to" placeholder="Nama penerima">
+
+<input id="wa" placeholder="Nomor WhatsApp kamu (contoh 628123456789)">
+
+<button onclick="createLink()">Buat Link Surat</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+function createLink(){
+
+let msg=document.getElementById("msg").value
+let to=document.getElementById("to").value
+let wa=document.getElementById("wa").value
+
+if(msg=="" || to=="" || wa==""){
+alert("Isi semua dulu ya")
+return
+}
+
+let data=btoa(JSON.stringify({
+m:msg,
+t:to,
+w:wa
+}))
+
+let link=location.origin+location.pathname+"?letter="+data
+
+document.getElementById("result").innerHTML=
+"Copy link ini dan kirim ke dia 💙<br><br>"+link
+
+}
+
+let params=new URLSearchParams(window.location.search)
+
+if(params.get("letter")){
+
+let data=JSON.parse(atob(params.get("letter")))
+
+let text=encodeURIComponent("Aku sudah baca suratmu ☁️")
+
+let waLink="https://wa.me/"+data.w+"?text="+text
+
+document.body.innerHTML=`
+
+<audio autoplay loop>
+<source src="oldlove.mp3" type="audio/mpeg">
+</audio>
+
+<div class="letterPage">
+
+<div class="letter">
+
+<h2>💌 Untuk ${data.t}</h2>
+
+<div class="message">
+${data.m}
+</div>
+
+<a class="waBtn" href="${waLink}">
+💬 Balas lewat WhatsApp
+</a>
+
+</div>
+
+</div>
+
+`
+
+}
+
+</script>
+
+</body>
+  </html>
